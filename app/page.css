@@ -129,6 +129,10 @@ h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
 .contact-card a{text-decoration:underline;text-decoration-color:#ffffff80;overflow-wrap:anywhere}
 .contact-card p{margin:0}
 .contact-card small{color:#b9c5c7;font-size:11px}
+.contact-number-list{display:grid;gap:9px}
+.contact-number-list>div{display:flex;justify-content:space-between;gap:16px}
+.contact-number-list>div+div{border-top:1px solid #ffffff20;padding-top:9px}
+.contact-number-list span:first-child{color:#b9c5c7;font-size:12px}
 
 /* Footer */
 .site-footer{background:#101b21;color:#e8eeee}
@@ -142,10 +146,11 @@ h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
 .site-footer h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:5px 0 20px}
 .footer-links{display:flex;flex-direction:column;align-items:start;gap:10px}
 .footer-links h2{margin-bottom:10px}
-.footer-links a,.footer-location p,.footer-location a{font-size:13px;color:#aab8ba}
+.footer-links a,.footer-location p,.footer-location a,.footer-contact-links span{font-size:13px;color:#aab8ba}
 .footer-links a:hover,.footer-location a:hover,.footer-bottom a:hover{color:#fff}
 .footer-location p{line-height:1.7;margin-bottom:14px}
 .footer-location a{overflow-wrap:anywhere}
+.footer-contact-links{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
 .footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff20;padding-top:22px;padding-bottom:28px;font-size:11px;color:#8fa0a3}
 
 /* Quick actions */
