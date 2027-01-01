@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { FaArrowLeft, FaArrowUpRightFromSquare } from "react-icons/fa6";
 import { capabilityImage, getService, services } from "@/lib/roots-data";
+import { whatsappServiceHref } from "@/lib/contact";
 
 export function generateStaticParams() { return services.flatMap((service) => service.capabilities.map((capability) => ({ slug: service.slug, capability: capability.slug }))); }
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; capability: string }> }): Promise<Metadata> {
@@ -35,7 +36,7 @@ export default async function CapabilityPage({ params }: { params: Promise<{ slu
           <div>
             <p>{capability.description} This capability forms part of Roots&apos; {service.title.toLowerCase()} offering, supported by qualified personnel and a focus on safe, quality project delivery.</p>
             <p>{service.intro}</p>
-            <Link className="text-link" href="/#contact">Discuss your requirements <FaArrowUpRightFromSquare aria-hidden="true" /></Link>
+            <Link className="text-link" href={whatsappServiceHref(service.title, capability)}>Discuss this service on WhatsApp <FaArrowUpRightFromSquare aria-hidden="true" /></Link>
           </div>
         </div>
       </section>
