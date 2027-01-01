@@ -7,7 +7,7 @@ export const services: Service[] = [
   {
     slug: "electrical", title: "Electrical services", short: "Installation, testing, commissioning and maintenance for power and infrastructure projects.",
     intro: "Roots delivers specialised electrical services for oil and gas, power, infrastructure, telecom and industrial projects. Our work spans construction, testing and commissioning, project support and maintenance.",
-    image: "/assets/roots-service-electrical.webp", imageAlt: "Electrical technician working on industrial switchgear",
+    image: "/assets/roots-electrical.png", imageAlt: "Electrical technician working on industrial switchgear",
     capabilities: [
       item("cabling-installation-termination", "Cabling installation and termination", "Installation and termination of electrical cabling for project distribution and equipment connections."),
       item("lv-mv-hv-switchgear-distribution", "LV, MV & HV switchgear and distribution", "Switchgear and distribution work across low, medium and high voltage systems."),
@@ -26,7 +26,7 @@ export const services: Service[] = [
   {
     slug: "instrumentation", title: "Instrumentation services", short: "Process control, calibration and commissioning support from field devices to plant systems.",
     intro: "Our instrumentation team supports automation and process control projects from installation through commissioning and handover. We work with project teams, equipment vendors and clients to deliver clear reporting and practical field support.",
-    image: "/assets/roots-service-instrumentation.webp", imageAlt: "Instrumentation technician checking a process control system",
+    image: "/assets/roots-instrumentation.png", imageAlt: "Instrumentation technician checking a process control system",
     capabilities: [
       item("instruments-controls-installation", "Installation of instruments and controls", "Installation of individual devices through to full plant automation systems."),
       item("cabling-impulse-tubing", "Cabling and impulse tubing", "Field installation of instrument cabling and impulse tubing."),
@@ -42,7 +42,7 @@ export const services: Service[] = [
   {
     slug: "cctv", title: "CCTV systems", short: "Security camera, access control and door entry solutions shaped around your site.",
     intro: "Roots provides CCTV installation, access control and door entry services for residential, corporate, educational, leisure and retail sites. We can plan camera positions and remote monitoring around each project's requirements.",
-    image: "/assets/roots-service-cctv.webp", imageAlt: "Technician installing a commercial CCTV system",
+    image: "/assets/roots-cctv.png", imageAlt: "Technician installing a commercial CCTV system",
     capabilities: [
       item("cctv-installations", "CCTV installations", "Camera installation for surveillance and remote monitoring needs."),
       item("access-control-installations", "Access control installations", "Access control installation for managed entry to buildings and facilities."),

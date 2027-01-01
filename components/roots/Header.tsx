@@ -18,7 +18,7 @@ export function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/#home" aria-label="Roots home" onClick={() => setOpen(false)}>
-          <span className="brand-mark"><Image src="/assets/roots-logo-clean.webp" alt="" fill sizes="(max-width: 700px) 90px, 108px" priority /></span>
+          <span className="brand-mark"><Image src="/assets/roots-logo-clean.webp" alt="" fill sizes="(max-width: 700px) 90px, 108px" priority unoptimized /></span>
           <span className="brand-name"><strong>ROOTS</strong><small>Engineering & Electrical Contracting Sole Proprietorship LLC</small></span>
         </Link>
         <button className={`menu-toggle ${open ? "is-active" : ""}`} type="button" aria-expanded={open} aria-controls="primary-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}><span /><span /><span /></button>

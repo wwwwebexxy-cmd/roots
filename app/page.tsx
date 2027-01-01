@@ -13,7 +13,7 @@ export default function HomePage() {
         <div className="container about-grid">
           <div className="about-visual">
             <Image src="/assets/roots-about-plant.webp" alt="Industrial engineering team reviewing an installation" fill sizes="(max-width: 800px) 100vw, 45vw" />
-            <div className="about-inset"><Image src="/assets/roots-about-team.webp" alt="Roots engineering team discussing project drawings" fill sizes="(max-width: 800px) 45vw, 20vw" /></div>
+            <div className="about-inset"><Image src="/assets/roots-team.png" alt="Roots engineering team discussing project drawings" fill sizes="(max-width: 800px) 45vw, 20vw" /></div>
             <div className="about-year"><strong>2022</strong><span>Established in the UAE</span></div>
           </div>
           <div className="about-copy">
