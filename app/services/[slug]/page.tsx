@@ -32,7 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="section capability-section">
         <div className="container">
           <div className="section-heading">
-            <div><p className="eyebrow">Explore the scope</p><h2>{slug === "cctv" ? "Our services include" : "Our capabilities include"}</h2></div>
+            <div><p className="eyebrow">Explore the scope</p><h2>Our capabilities include</h2></div>
             <p>Select a service to send its details to Roots on WhatsApp.</p>
           </div>
           <div className="capability-grid">

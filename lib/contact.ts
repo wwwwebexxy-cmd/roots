@@ -14,3 +14,13 @@ export function whatsappServiceHref(service: string, capability?: { title: strin
 
   return `${contactNumbers.whatsappHref}?text=${encodeURIComponent(message)}`;
 }
+
+export function whatsappEnquiryHref(service: string, details: string) {
+  const message = [
+    "Hello Roots, I would like to enquire about your services.",
+    `Service: ${service}`,
+    `Enquiry details: ${details}`,
+  ].join("\n");
+
+  return `${contactNumbers.whatsappHref}?text=${encodeURIComponent(message)}`;
+}

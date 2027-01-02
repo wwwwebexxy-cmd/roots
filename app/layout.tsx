@@ -7,7 +7,7 @@ import "./page.css";
 
 export const metadata: Metadata = {
   title: { default: "Roots Engineering & Electrical Contracting | Abu Dhabi", template: "%s | Roots Engineering" },
-  description: "Roots Engineering and Electrical Contracting Sole Proprietorship LLC provides electrical, instrumentation and CCTV services from Abu Dhabi, UAE.",
+  description: "Roots Engineering and Electrical Contracting Sole Proprietorship LLC provides electrical, instrumentation, mechanical, plant shutdown and HVAC services from Abu Dhabi, UAE.",
   icons: { icon: "/assets/roots-logo.png", apple: "/assets/roots-logo.png" },
 };
 

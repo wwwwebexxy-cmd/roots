@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaWhatsapp } from "react-icons/fa6";
 import { Hero } from "@/components/roots/Hero";
-import { services } from "@/lib/roots-data";
-import { contactNumbers } from "@/lib/contact";
+import { homepageServices } from "@/lib/roots-data";
+import { contactNumbers, whatsappEnquiryHref } from "@/lib/contact";
 import { SolutionsDecks } from "@/components/roots/SolutionsDecks";
 import { ClientMarquee } from "@/components/roots/ClientMarquee";
 import "./page.css";
@@ -35,12 +35,32 @@ export default function HomePage() {
             <p>Specialist support from installation and commissioning to maintenance and ongoing service.</p>
           </div>
           <div className="service-grid">
-            {services.map((service, index) => (
-              <Link className="service-card" href={`/services/${service.slug}`} key={service.slug}>
-                <div className="service-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" /></div>
-                <div className="service-card-body"><span className="service-number">0{index + 1} / 03</span><h3>{service.title}</h3><p>{service.short}</p><span className="service-arrow" aria-hidden="true"><FaArrowUpRightFromSquare /></span></div>
-              </Link>
-            ))}
+            {homepageServices.map((service, index) => {
+              const cardContent = (
+                <>
+                  <div className="service-image"><Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 700px) 100vw, (max-width: 1050px) 50vw, 33vw" /></div>
+                  <div className="service-card-body">
+                    <span className="service-number">{String(index + 1).padStart(2, "0")} / {String(homepageServices.length).padStart(2, "0")}</span>
+                    <h3>{service.title}</h3>
+                    <p>{service.short}</p>
+                    {service.whatsappDetails && <span className="service-enquiry">Enquire on WhatsApp <FaWhatsapp aria-hidden="true" /></span>}
+                    <span className={`service-arrow${service.whatsappDetails ? " service-arrow-whatsapp" : ""}`} aria-hidden="true">
+                      {service.whatsappDetails ? <FaWhatsapp /> : <FaArrowUpRightFromSquare />}
+                    </span>
+                  </div>
+                </>
+              );
+
+              return service.whatsappDetails ? (
+                <a className="service-card" href={whatsappEnquiryHref(service.title, service.whatsappDetails)} key={service.slug} target="_blank" rel="noopener noreferrer">
+                  {cardContent}
+                </a>
+              ) : (
+                <Link className="service-card" href={`/services/${service.slug}`} key={service.slug}>
+                  {cardContent}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -58,7 +78,7 @@ export default function HomePage() {
       <section className="section solutions-section" aria-labelledby="solutions-title">
         <div className="container"><div className="solutions-layout"><div><p className="eyebrow">Project delivery</p><h2 id="solutions-title">Our solutions</h2><p>We bring together technical preparation, experienced site teams and project supervision to help deliver work safely and to specification.</p></div><div className="solutions-list"><div><span>01</span><h3>Plan and prepare</h3><p>Estimation, technical support, drawings and purchasing.</p></div><div><span>02</span><h3>Build and commission</h3><p>Construction, testing, commissioning and field supervision.</p></div><div><span>03</span><h3>Maintain and support</h3><p>Qualified personnel, maintenance and project close out.</p></div></div></div><SolutionsDecks /></div>
       </section>
-      <section className="section contact-section" id="contact"><div className="container contact-layout"><div className="contact-intro"><p className="eyebrow">Get in touch</p><h2>Let&apos;s talk about your next project.</h2><p>Visit our Abu Dhabi office or send us an enquiry. Our team can discuss the right approach for your electrical, instrumentation or CCTV requirements.</p><Link className="button button-light" href="mailto:vijaya@rootsengineeringuae.com">Email us <FaArrowUpRightFromSquare aria-hidden="true" /></Link></div><div className="contact-cards"><div className="contact-card"><span className="contact-card-label">Office address</span><address>Cornish Building, Office No. 53, Floor 1<br />Al Bahar Street, Cornish<br />Abu Dhabi, UAE<br />P.O. Box 778252</address></div><div className="contact-card"><span className="contact-card-label">Email</span><Link href="mailto:vijaya@rootsengineeringuae.com">vijaya@rootsengineeringuae.com</Link></div><div className="contact-card"><span className="contact-card-label">Contact numbers</span><div className="contact-number-list"><div><span>Phone</span><Link href={contactNumbers.phone.href}>{contactNumbers.phone.display}</Link></div><div><span>Mobile</span><Link href={contactNumbers.mobile.href}>{contactNumbers.mobile.display}</Link></div><div><span>Fax</span><span>{contactNumbers.fax.display}</span></div></div></div></div></div></section>
+      <section className="section contact-section" id="contact"><div className="container contact-layout"><div className="contact-intro"><p className="eyebrow">Get in touch</p><h2>Let&apos;s talk about your next project.</h2><p>Visit our Abu Dhabi office or send us an enquiry. Our team can discuss electrical, instrumentation, mechanical, plant shutdown and HVAC requirements.</p><Link className="button button-light" href="mailto:vijaya@rootsengineeringuae.com">Email us <FaArrowUpRightFromSquare aria-hidden="true" /></Link></div><div className="contact-cards"><div className="contact-card"><span className="contact-card-label">Office address</span><address>Cornish Building, Office No. 53, Floor 1<br />Al Bahar Street, Cornish<br />Abu Dhabi, UAE<br />P.O. Box 778252</address></div><div className="contact-card"><span className="contact-card-label">Email</span><Link href="mailto:vijaya@rootsengineeringuae.com">vijaya@rootsengineeringuae.com</Link></div><div className="contact-card"><span className="contact-card-label">Contact numbers</span><div className="contact-number-list"><div><span>Phone</span><Link href={contactNumbers.phone.href}>{contactNumbers.phone.display}</Link></div><div><span>Mobile</span><Link href={contactNumbers.mobile.href}>{contactNumbers.mobile.display}</Link></div><div><span>Fax</span><span>{contactNumbers.fax.display}</span></div></div></div></div></div></section>
     </main>
   );
 }

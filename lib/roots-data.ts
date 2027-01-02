@@ -39,20 +39,38 @@ export const services: Service[] = [
       item("project-outage-staffing", "Project and outage staffing", "Engineers, technicians and helpers for projects and outages."),
     ],
   },
+];
+
+export type HomepageServiceCard = Pick<Service, "slug" | "title" | "short" | "image" | "imageAlt"> & { whatsappDetails?: string };
+
+const enquiryOnlyServices: HomepageServiceCard[] = [
   {
-    slug: "cctv", title: "CCTV systems", short: "Security camera, access control and door entry solutions shaped around your site.",
-    intro: "Roots provides CCTV installation, access control and door entry services for residential, corporate, educational, leisure and retail sites. We can plan camera positions and remote monitoring around each project's requirements.",
-    image: "/assets/roots-cctv.png", imageAlt: "Technician installing a commercial CCTV system",
-    capabilities: [
-      item("cctv-installations", "CCTV installations", "Camera installation for surveillance and remote monitoring needs."),
-      item("access-control-installations", "Access control installations", "Access control installation for managed entry to buildings and facilities."),
-      item("door-entry-installations", "Door entry installations", "Door entry system installation for residential and commercial settings."),
-      item("tailored-system-design", "Tailored system design", "A system designed around your requirements and budget, with no hidden costs."),
-      item("maintenance-service-contracts", "Maintenance service contracts", "Ongoing maintenance arrangements for installed security systems."),
-      item("after-sales-phone-support", "After sales and phone support", "Support after installation to help keep your system working as intended."),
-    ],
+    slug: "mechanical-works",
+    title: "Mechanical works",
+    short: "Mechanical installation, equipment maintenance and on-site support for industrial projects.",
+    image: "/assets/roots-solution-construction.webp",
+    imageAlt: "Technicians carrying out installation work inside an industrial facility",
+    whatsappDetails: "Mechanical installation, equipment maintenance and on-site support. Please share the project scope, location and preferred schedule.",
+  },
+  {
+    slug: "plant-shutdown-works",
+    title: "Plant Shutdown works",
+    short: "Shutdown and turnaround support for planned industrial maintenance work.",
+    image: "/assets/roots-cap-electrical-project-outage-staffing.webp",
+    imageAlt: "Industrial technicians discussing planned outage work at a switchgear facility",
+    whatsappDetails: "Plant shutdown and turnaround support. Please share the facility, expected shutdown dates, work scope and manpower needs.",
+  },
+  {
+    slug: "hvac",
+    title: "HVAC",
+    short: "Heating, ventilation and air conditioning installation and maintenance support.",
+    image: "/assets/roots-cap-electrical-bms-system.webp",
+    imageAlt: "Technician monitoring building management controls in an industrial facility",
+    whatsappDetails: "HVAC installation and maintenance. Please share the facility type, system requirements, location and preferred schedule.",
   },
 ];
+
+export const homepageServices: HomepageServiceCard[] = [...services, ...enquiryOnlyServices];
 
 export const getService = (slug: string) => services.find((service) => service.slug === slug);
 export const capabilityImage = (serviceSlug: string, capabilitySlug: string) =>
