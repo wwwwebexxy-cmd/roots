@@ -111,6 +111,14 @@ h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
 .clients-logo-card--crop img{object-fit:cover;object-position:center;padding:0}
 .clients-marquee:focus-visible{outline:3px solid var(--red);outline-offset:5px}
 @keyframes clients-scroll{to{transform:translateX(-50%)}}
+@media(max-width:700px){
+ .clients-marquee{margin-top:30px}
+ .clients-track{animation-duration:52s}
+ .clients-logo-group{gap:12px;padding-right:12px}
+ .clients-logo-card{flex-basis:148px;height:92px}
+ .clients-logo-card img{padding:12px 16px}
+ .clients-logo-card--crop img{padding:0}
+}
 @media(prefers-reduced-motion:reduce){
  .clients-marquee{overflow-x:auto;scrollbar-width:thin}
  .clients-marquee::before,.clients-marquee::after{display:none}
