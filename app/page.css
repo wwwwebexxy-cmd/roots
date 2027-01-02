@@ -90,6 +90,31 @@ h2{font-size:clamp(34px,4.2vw,56px);margin-bottom:24px}
 .value-card h3{font-family:Georgia,serif;font-size:31px;font-weight:400;margin:58px 0 18px}
 .value-card p{color:var(--muted);font-size:15px;line-height:1.75;margin:0}
 
+/* Client logo marquee */
+.clients-section{overflow:hidden;background:#f6f5f1;padding-top:84px;padding-bottom:88px}
+.clients-heading{text-align:center}
+.clients-heading h2{margin-bottom:10px}
+.clients-heading>p:last-child{margin:0;color:var(--muted);font-size:15px}
+.clients-marquee{position:relative;overflow:hidden;margin-top:40px}
+.clients-marquee::before,.clients-marquee::after{position:absolute;z-index:1;top:0;bottom:0;width:clamp(24px,6vw,100px);content:"";pointer-events:none}
+.clients-marquee::before{left:0;background:linear-gradient(90deg,#f6f5f1,transparent)}
+.clients-marquee::after{right:0;background:linear-gradient(270deg,#f6f5f1,transparent)}
+.clients-track{display:flex;width:max-content;animation:clients-scroll 64s linear infinite;will-change:transform}
+.clients-marquee:hover .clients-track,.clients-marquee:focus-within .clients-track{animation-play-state:paused}
+.clients-logo-group{display:flex;align-items:center;gap:18px;list-style:none;margin:0;padding:0 18px 0 0}
+.clients-logo-card{position:relative;flex:0 0 190px;height:112px;overflow:hidden;background:#fff;border:1px solid #e1e5e2}
+.clients-logo-card img{object-fit:contain;padding:18px 22px}
+.clients-logo-card--dark{background:var(--navy);border-color:var(--navy)}
+.clients-logo-card--crop img{object-fit:cover;object-position:center;padding:0}
+.clients-marquee:focus-visible{outline:3px solid var(--red);outline-offset:5px}
+@keyframes clients-scroll{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .clients-marquee{overflow-x:auto;scrollbar-width:thin}
+ .clients-marquee::before,.clients-marquee::after{display:none}
+ .clients-track{animation:none;will-change:auto}
+ .clients-logo-group[aria-hidden="true"]{display:none}
+}
+
 /* Solutions */
 .solutions-section{background:#e9edeb}
 .solutions-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(40px,8vw,140px)}

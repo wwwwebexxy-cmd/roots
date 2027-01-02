@@ -9,6 +9,7 @@ const links = [
   { label: "About", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "Why Roots", href: "/#why-us" },
+  { label: "Clients", href: "/#clients" },
   { label: "Contact", href: "/#contact" },
 ];
 

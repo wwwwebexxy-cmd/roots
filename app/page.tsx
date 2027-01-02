@@ -5,6 +5,7 @@ import { Hero } from "@/components/roots/Hero";
 import { services } from "@/lib/roots-data";
 import { contactNumbers } from "@/lib/contact";
 import { SolutionsDecks } from "@/components/roots/SolutionsDecks";
+import { ClientMarquee } from "@/components/roots/ClientMarquee";
 import "./page.css";
 
 export default function HomePage() {
@@ -53,6 +54,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <ClientMarquee />
       <section className="section solutions-section" aria-labelledby="solutions-title">
         <div className="container"><div className="solutions-layout"><div><p className="eyebrow">Project delivery</p><h2 id="solutions-title">Our solutions</h2><p>We bring together technical preparation, experienced site teams and project supervision to help deliver work safely and to specification.</p></div><div className="solutions-list"><div><span>01</span><h3>Plan and prepare</h3><p>Estimation, technical support, drawings and purchasing.</p></div><div><span>02</span><h3>Build and commission</h3><p>Construction, testing, commissioning and field supervision.</p></div><div><span>03</span><h3>Maintain and support</h3><p>Qualified personnel, maintenance and project close out.</p></div></div></div><SolutionsDecks /></div>
       </section>
